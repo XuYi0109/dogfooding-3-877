@@ -1,0 +1,51 @@
+# ============================================
+# 生产环境配置
+# ============================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: employee-management
+  datasource:
+    url: jdbc:h2:mem:employeedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false  # 生产环境禁用 H2 Console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false   # 生产环境关闭 SQL 日志
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    default-property-inclusion: non_null
+
+# Actuator 健康检查配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.example.employee: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

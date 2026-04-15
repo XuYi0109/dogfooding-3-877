@@ -1,0 +1,32 @@
+# ============================================
+# Docker Compose Override - 开发环境配置
+# 用于本地开发调试，覆盖生产配置
+# ============================================
+
+services:
+  backend:
+    # 开发环境使用热加载
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+      - "8080:8080"
+      - "5005:5005"  # 远程调试端口
+    volumes:
+      # 挂载源代码实现热更新 (可选)
+      - ./backend/src:/app/src
+    # 开发模式不限制资源
+
+  frontend:
+    # 开发环境使用 Vite 开发服务器
+    build:
+      target: builder  # 使用构建阶段作为开发环境
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      - CHOKIDAR_USEPOLLING=true  # 文件监听
+    # 开发模式不限制资源

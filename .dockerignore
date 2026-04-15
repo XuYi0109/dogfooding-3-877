@@ -1,0 +1,81 @@
+# ============================================
+# Docker 构建忽略文件
+# 减少构建上下文大小，提高构建速度
+# ============================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.idea
+.vscode
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings
+
+# 前端
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/*.local
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage
+frontend/.nyc_output
+
+# 后端
+backend/target
+backend/*.log
+backend/.mvn
+backend/mvnw
+backend/mvnw.cmd
+backend/.settings
+backend/.project
+backend/.classpath
+
+# 测试
+**/test
+**/tests
+**/__tests__
+**/*.test.js
+**/*.test.ts
+**/*.spec.js
+**/*.spec.ts
+**/coverage
+**/.nyc_output
+
+# 文档
+*.md
+docs
+README*
+CHANGELOG*
+LICENSE*
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+azure-pipelines.yml
+Jenkinsfile
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# 其他
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+.env
+.env.local
+.env.*.local
